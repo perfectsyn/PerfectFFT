@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PerfectFFT</title>
+    <link rel="stylesheet" href="css/perfectfft.css" />
+  </head>
+  <body>
+    <div class="music-player" data-music-player data-music-tracks="[]">
+      <div class="music-player-left">
+        <div class="music-controls" aria-label="Music controls">
+          <button class="music-control music-rewind" type="button" data-music-previous aria-label="Previous track"></button>
+          <button class="music-control music-toggle is-paused" type="button" data-music-toggle aria-label="Play music"></button>
+          <button class="music-control music-forward" type="button" data-music-next aria-label="Next track"></button>
+        </div>
+        <span class="music-divider">|</span>
+        <span class="music-track" data-music-track>Track 0/0</span>
+        <span class="music-divider">|</span>
+        <span class="music-time" data-music-time>0:00 / 0:00</span>
+        <div class="music-inline-controls" aria-label="Playback options">
+          <button class="music-control music-loop" type="button" data-music-loop aria-label="Loop track" aria-pressed="false"></button>
+        </div>
+        <span class="music-divider">|</span>
+      </div>
+      <strong class="music-title" data-music-title></strong>
+      <div class="music-player-right">
+        <span class="music-divider">|</span>
+        <input class="music-volume" type="range" min="0" max="100" value="33" data-music-volume aria-label="Music volume" />
+      </div>
+    </div>
+
+    <main class="perfectfft-layout" aria-label="PerfectFFT layout">
+      <section class="perfectfft-box perfectfft-box-small project-title-box" aria-labelledby="perfectfft-title">
+        <div class="language-list" aria-label="Programming languages used">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <h1 id="perfectfft-title" class="project-heading">PerfectFFT</h1>
+        <p class="project-subtext">A lightweight browser FFT audio visualizer!</p>
+        <button class="project-info-button" type="button" data-info-open aria-label="Open PerfectFFT information">i</button>
+      </section>
+
+      <section class="perfectfft-box perfectfft-box-large track-box" aria-labelledby="track-list-title">
+        <h2 id="track-list-title" class="track-list-title">Audio Tracks</h2>
+        <div class="track-list" data-track-list>
+          <button class="track-button" type="button" data-track-title="sevenfour" data-track-src="assets/audio/sevenfour.mp3"><span class="track-title-text">sevenfour</span><span class="track-author">Toby Fox</span></button>
+          <button class="track-button" type="button" data-track-title="Fireplace" data-track-src="assets/audio/fireplace.mp3"><span class="track-title-text">Fireplace</span><span class="track-author">Toby Fox</span></button>
+          <button class="track-button" type="button" data-track-title="Topple at Night" data-track-src="assets/audio/topple-at-night.mp3"><span class="track-title-text">Topple at Night</span><span class="track-author">Unknown</span></button>
+          <button class="track-button" type="button" data-track-title="uglyburger0 - Friday Theme Remix" data-track-src="assets/audio/uglyburger0-friday-theme-remix.mp3"><span class="track-title-text">uglyburger0 - Friday Theme Remix</span><span class="track-author">Unknown</span></button>
+          <button class="track-button" type="button" data-track-title="Job Center - Block Tales (slowed)" data-track-src="assets/audio/job-center-block-tales-slowed.mp3"><span class="track-title-text">Job Center - Block Tales (slowed)</span><span class="track-author">nicopatty</span></button>
+          <button class="track-button" type="button" data-track-title="Shop 3 (Virtual Remix)" data-track-src="assets/audio/shop-3-virtual-remix.mp3"><span class="track-title-text">Shop 3 (Virtual Remix)</span><span class="track-author">virtual</span></button>
+          <button class="track-button" type="button" data-track-title="Chapter 3 - Hatred (Arrangement)" data-track-src="assets/audio/chapter-3-hatred-arrangement.mp3"><span class="track-title-text">Chapter 3 - Hatred (Arrangement)</span><span class="track-author">Jay1212</span></button>
+          <button class="track-button" type="button" data-track-title="ROARING ABYSS" data-track-src="assets/audio/roaring-abyss.mp3"><span class="track-title-text">ROARING ABYSS</span><span class="track-author">star.</span></button>
+          <button class="track-button" type="button" data-track-title="VOID STAR (arrangement)" data-track-src="assets/audio/void-star-arrangement.mp3"><span class="track-title-text">VOID STAR (arrangement)</span><span class="track-author">Jay1212</span></button>
+          <button class="track-button" type="button" data-track-title="BLACK KNIFE [Remix]" data-track-src="assets/audio/black-knife-remix.mp3"><span class="track-title-text">BLACK KNIFE [Remix]</span><span class="track-author">TonicaGF</span></button>
+          <button class="track-button" type="button" data-track-title="Trinity Council - Block Tales" data-track-src="assets/audio/trinity-council-block-tales.mp3"><span class="track-title-text">Trinity Council - Block Tales</span><span class="track-author">nicopatty</span></button>
+        </div>
+        <div class="audio-upload-box">
+          <label class="audio-upload-button">
+            <input type="file" accept="audio/*" data-audio-upload />
+            <span>insert audio...</span>
+          </label>
+          <p class="audio-upload-note">Audio is not stored or saved outside of this page.</p>
+        </div>
+      </section>
+
+      <section class="perfectfft-box perfectfft-box-tall visualizer-box" aria-label="Visualizer panel">
+        <div class="visualizer-stage">
+          <canvas id="frequency-canvas" aria-label="Frequency bars visualizer"></canvas>
+        </div>
+        <div class="visualizer-control-space" aria-label="Visualizer controls">
+          <div class="visualizer-mode-controls" aria-label="Visualization method">
+            <button class="visualizer-mode-button is-active" type="button" data-visualizer-mode="frequency" aria-pressed="true">Freq. Bars</button>
+            <button class="visualizer-mode-button" type="button" data-visualizer-mode="waveform" aria-pressed="false">Waveform</button>
+            <button class="visualizer-mode-button" type="button" data-visualizer-mode="spectrogram" aria-pressed="false">Spectrogram</button>
+          </div>
+          <div class="visualizer-playback-control">
+            <input class="visualizer-seek" type="range" min="0" max="0" step="0.01" value="0" data-visualizer-seek aria-label="Track position" disabled />
+            <span class="visualizer-seek-time" data-visualizer-seek-time>0:00 / 0:00</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="perfectfft-info-window" class="info-modal" data-info-modal hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="perfectfft-info-title">
+      <div class="info-modal-window">
+        <div class="info-modal-bar">
+          <h2 id="perfectfft-info-title" class="info-modal-title">PerfectFFT Info</h2>
+          <button class="info-modal-close" type="button" data-info-close aria-label="Close">x</button>
+        </div>
+        <div class="info-modal-body">
+          <h2>PerfectFFT V.1</h2>
+
+          <p>A lightweight browser audio visualizer! This project wasn't really made to solve any particular problem, but I wanted to learn more javascripting and whatnot<br />If you wanna use the code though, you gotta understand what you're working with... time for some math!</p>
+
+          <p>So, uh, anyways, the fast Fourier transform is about a discrete Fourier transform algorithm which'll reduce the number of computations needed for <i>N</i> points from <i>2N^2</i> to <i>2N lg N</i>, where lg is the base-2 logarithm.</p>
+
+          <p>FFTs were first discussed by Cooley and Tukey (1965), although Gauss had actually described the critical factorization step as early as 1805 (Bergland 1969, Strang 1993). A discrete Fourier transform can be computed using an FFT by means of the Danielson-Lanczos lemma if the number of points <i>N</i> is a power of two. If the number of points <i>N</i> is not a power of two, a transform can be performed on sets of points corresponding to the prime factors of <i>N</i> which'll be slightly degraded in speed. An efficient real Fourier transform algorithm or a fast Hartley transform gives a further increase in speed by approximately a factor of two. Base-4 and base-8 fast Fourier transforms use optimized code, and can be 20-30% faster than base-2 fast Fourier transforms, buuut Prime factorization is slow when the factors are large, but discrete Fourier transforms can be made fast for <i>N = 2, 3, 4, 5, 7, 8, 11, 13, and 16</i> using the Winograd transform algorithm.</p>
+
+          <p>Fast Fourier transform algorithms generally fall into two classes: decimation in time, and decimation in frequency. The Cooley-Tukey FFT algorithm first rearranges the input elements in bit-reversed order, then builds the output transform (decimation in time). The basic idea is to break up a transform of length <i>N</i> into two transforms of length <i>N/2</i> using the identity</p>
+
+          <img src="assets/fft-factorization.png" alt="FFT factorization formula" />
+
+          <p>The Sande-Tukey algorithm first transforms, then rearranges the output values... and that's pretty much the gist of it.</p>
+
+          <p>PerfectFFT doesn't implement a full FFT by hand in this page script, we've got <i>Web Audio API</i> which'll perform the transform internally while the audio plays. The page should connect your music player's audio element into that analyser, then read two different buffers from it:</p>
+
+          <p><code>getByteFrequencyData(...)</code></p>
+          <p><code>getByteTimeDomainData(...)</code></p>
+
+          <p>The analyser currently uses an FFT size of <i>N = 2048</i> in its current settings, and the frequency visualizers receive <i>N/2 = 1024</i> bins, so if the sample rate is <i>f_s</i>, then each frequency bin is spaced by approximately</p>
+
+          <p><i>Delta f = f_s / N</i> , and bin <i>k</i> will represent roughly <i>f_k = k Delta f</i></p>
+
+          <p>...and PerfectFFT will compress those bins into fewer on-screen bars to make the graph remain simple enough to render.</p>
+
+          <p>And we're done! You're welcome to look more into the code on GitHub, let me know if you'd like to see any other visualizer modes in the future.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/music-player.js"></script>
+    <script src="js/perfectfft.js"></script>
+  </body>
+</html>
